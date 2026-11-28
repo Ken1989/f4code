@@ -107,7 +107,9 @@ agent —— Codex、Claude Code、Cursor、Grok、OpenCode、Antigravity、Kiro
 
 ## 安装
 
-F4Code 目前还没有发布到任何包管理器或应用商店。请从源码运行：
+最新的 macOS Apple 芯片桌面版本发布在 [GitHub Releases](https://github.com/melonlee/f4code/releases/latest)。
+Apple 芯片 Mac 请选择文件名带有 `arm64` 的 `.dmg`。F4Code 目前还没有发布到包管理器或应用商店，
+其他平台请从源码运行：
 
 要求 Node 26 和 pnpm 12（`pnpm install -g pnpm@12`；仓库锁定 `pnpm@12.14.0`）。
 
@@ -136,7 +138,8 @@ vp i
 vp run dist:desktop:linux   # 产物落在 release/
 ```
 
-这个 fork 目前不发布预编译二进制，更新检查也没有接到真实服务器 —— 想更新就重新构建。
+macOS arm64 版本目前通过 GitHub Releases 手动分发。更新检查还没有接到真实服务器，需要更新时请从
+Releases 下载新版本。
 
 ## 文档
 

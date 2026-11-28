@@ -119,7 +119,9 @@ in [docs/user/network-calls.md](./docs/user/network-calls.md).
 
 ## Install
 
-F4Code is not published to a package registry or an app store yet. Run it from source:
+The latest macOS Apple silicon desktop build is available on the [GitHub Releases page](https://github.com/melonlee/f4code/releases/latest).
+Choose the `.dmg` asset marked `arm64` for an Apple silicon Mac. F4Code is not published to a
+package registry or an app store yet, so other platforms should run it from source:
 
 Requirements: Node 26 and pnpm 12 (`pnpm install -g pnpm@12`; the repo pins `pnpm@12.14.0`).
 
@@ -148,8 +150,8 @@ vp i
 vp run dist:desktop:linux   # artifacts land in release/
 ```
 
-No prebuilt binaries are published for this fork yet, and the update check is not wired to a real
-server — rebuild to update.
+The macOS arm64 release is currently distributed manually from GitHub Releases. The update check is
+not wired to a real server, so download a newer release when you want to update.
 
 ## Documentation
 
