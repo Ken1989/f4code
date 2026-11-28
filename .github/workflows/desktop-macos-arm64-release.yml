@@ -1,0 +1,93 @@
+name: Build and publish macOS arm64
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Apple silicon DMG
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$CHECKOUT_REF"
+          git sparse-checkout set --no-cone '/*' '!/.repos/'
+          git checkout --detach FETCH_HEAD
+
+      - name: Set up dependencies
+        uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --filter=@f4code/desktop... --filter=f4... --filter=@f4code/scripts...
+
+      - name: Configure public app environment
+        run: cp .env.example .env
+
+      - name: Set release version
+        id: version
+        run: echo "version=$(node -p \"require('./apps/desktop/package.json').version\")" >> "$GITHUB_OUTPUT"
+
+      - name: Install Rust toolchain
+        run: rustup toolchain install 1.95.0 --profile minimal
+
+      - name: Build DMG
+        env:
+          F4CODE_RELEASE_CHANNEL: dev
+          RUSTUP_TOOLCHAIN: 1.95.0
+        run: vp run dist:desktop:dmg:arm64
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: f4code-macos-arm64-${{ steps.version.outputs.version }}
+          path: release/F4-Code-${{ steps.version.outputs.version }}-arm64.dmg
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    if: needs.build.result == 'success' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download DMG artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: f4code-macos-arm64-${{ needs.build.outputs.version }}
+          path: ${{ runner.temp }}/f4code-release
+
+      - name: Create release and upload DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="v${RELEASE_VERSION}"
+          dmg="$RUNNER_TEMP/f4code-release/F4-Code-${RELEASE_VERSION}-arm64.dmg"
+          notes="$RUNNER_TEMP/f4code-release/notes.md"
+          cat > "$notes" <<EOF
+          F4Code's refreshed identity and desktop icon, with Pull requests and Issues removed from Settings.
+
+          Download F4-Code-${RELEASE_VERSION}-arm64.dmg for Apple silicon Macs. This DMG is unsigned, so macOS may require approval in System Settings under Privacy & Security. Automatic update checks are not connected yet.
+          EOF
+          gh release create "$tag" "$dmg" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "F4Code $tag" \
+            --target "$GITHUB_SHA" \
+            --latest \
+            --notes-file "$notes"
