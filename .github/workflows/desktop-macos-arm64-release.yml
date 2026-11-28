@@ -37,7 +37,9 @@ jobs:
 
       - name: Set release version
         id: version
-        run: echo "version=$(node -p \"require('./apps/desktop/package.json').version\")" >> "$GITHUB_OUTPUT"
+        run: |
+          version="$(node -p "require('./apps/desktop/package.json').version")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Install Rust toolchain
         run: rustup toolchain install 1.95.0 --profile minimal
