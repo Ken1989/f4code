@@ -13,12 +13,12 @@
   "dependencies": {
     "@crowecawcaw/xa11y": "0.15.4",
     "@effect/platform-node": "catalog:",
-    "@napi-rs/keyring": "^1.3.0",
     "@f4code/client-runtime": "workspace:*",
     "@f4code/contracts": "workspace:*",
     "@f4code/shared": "workspace:*",
     "@f4code/ssh": "workspace:*",
     "@f4code/tailscale": "workspace:*",
+    "@napi-rs/keyring": "^1.3.0",
     "dbus-next": "0.10.2",
     "effect": "catalog:",
     "electron": "44.10.1",
@@ -41,5 +41,5 @@
     "tailwindcss": "^4.0.0",
     "vite-plus": "catalog:"
   },
-  "productName": "F4code (Beta)"
+  "productName": "F4Code"
 }

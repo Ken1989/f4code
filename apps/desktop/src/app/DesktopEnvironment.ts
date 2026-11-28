@@ -78,7 +78,7 @@ export class DesktopEnvironment extends Context.Service<
   }
 >()("@f4code/desktop/app/DesktopEnvironment") {}
 
-const APP_BASE_NAME = "F4code";
+const APP_BASE_NAME = "F4Code";
 
 function resolveDesktopAppStageLabel(input: {
   readonly isDevelopment: boolean;
@@ -99,7 +99,7 @@ export function resolveDesktopAppBranding(input: {
   return {
     baseName: APP_BASE_NAME,
     stageLabel,
-    displayName: `${APP_BASE_NAME} (${stageLabel})`,
+    displayName: APP_BASE_NAME,
   };
 }
 

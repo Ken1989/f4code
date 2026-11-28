@@ -13,12 +13,12 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "F4code (Dev)" : "F4code (Beta)";
+const APP_DISPLAY_NAME = "F4Code";
 const APP_BUNDLE_ID = isDevelopment
   ? `com.f4code.f4code.dev.${devBundleIdSuffix || "local"}`
   : "com.f4code.f4code";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["f4code-dev"] : ["f4code"];
-const LAUNCHER_VERSION = 20;
+const LAUNCHER_VERSION = 21;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
   "assets",

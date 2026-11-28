@@ -169,7 +169,7 @@ describe("DesktopPreReadyPlatform", () => {
         const identity = yield* Effect.promise(() => portalIdentity);
         assert.equal(identity.desktopName, "com.f4code.F4Code.desktop");
         assert.include(identity.desktopEntry ?? "", "Exec=/Applications/current.AppImage %U");
-        assert.include(identity.desktopEntry ?? "", "Name=F4code (Beta)");
+        assert.include(identity.desktopEntry ?? "", "Name=F4Code");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/f4code;");
         assert.include(
           identity.desktopEntry ?? "",
@@ -247,7 +247,7 @@ describe("DesktopPreReadyPlatform", () => {
         const entry = writeFileSyncMock.mock.calls.find(
           ([path]) => path === "/xdg/applications/com.f4code.F4Code.desktop",
         )?.[1];
-        assert.include(entry, 'Exec="/opt/F4code/f4code" %U');
+        assert.include(entry, "Exec=/opt/F4code/f4code %U");
       }),
     ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
   });

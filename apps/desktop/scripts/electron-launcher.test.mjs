@@ -76,18 +76,18 @@ describe("electron development launcher", () => {
 
   it("keeps the native Electron executable name inside the branded macOS bundle", () => {
     const paths = resolveMacLauncherPaths(
-      "/repo/apps/desktop/.electron-runtime/F4code (Dev).app",
-      "F4code (Dev)",
+      "/repo/apps/desktop/.electron-runtime/F4Code.app",
+      "F4Code",
     );
 
-    assert.equal(paths.launcherExecutableName, "F4code (Dev) Launcher");
+    assert.equal(paths.launcherExecutableName, "F4Code Launcher");
     assert.equal(
       paths.launcherBinaryPath,
-      "/repo/apps/desktop/.electron-runtime/F4code (Dev).app/Contents/MacOS/F4code (Dev) Launcher",
+      "/repo/apps/desktop/.electron-runtime/F4Code.app/Contents/MacOS/F4Code Launcher",
     );
     assert.equal(
       paths.runtimeElectronBinaryPath,
-      "/repo/apps/desktop/.electron-runtime/F4code (Dev).app/Contents/MacOS/Electron",
+      "/repo/apps/desktop/.electron-runtime/F4Code.app/Contents/MacOS/Electron",
     );
 
     const script = makeDevelopmentLauncherScript({
@@ -98,7 +98,7 @@ describe("electron development launcher", () => {
     });
     assert.include(
       script,
-      "exec '/repo/apps/desktop/.electron-runtime/F4code (Dev).app/Contents/MacOS/Electron'",
+      "exec '/repo/apps/desktop/.electron-runtime/F4Code.app/Contents/MacOS/Electron'",
     );
     assert.notInclude(script, "node_modules/electron");
   });
