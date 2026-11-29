@@ -33,6 +33,16 @@ agent —— Codex、Claude Code、Cursor、Grok、OpenCode、Antigravity、Kiro
 你可以把它理解成 Claude Desktop、Codex App、Cursor Glass、Conductor 这类应用的「自带订阅」替代
 品，只是有一个差别影响了产品的其余部分：你指向的模型，可以是跑在你自己笔记本上的那个。
 
+## 切换编程助手，选择常用 IDE
+
+![在 Cursor Agent、Codex 和 Claude Code 之间切换，用 Cursor、VS Code 或 Zed 打开项目。](./pics/features/agents-and-editors-zh.webp)
+
+在「设置 → 智能体提供方」中为项目启用需要的编程助手，再从输入框的模型选择器切换。
+在网页或桌面端打开选择器后，按 **⌘/Ctrl + Shift + ↑/↓** 就能切到另一个助手。
+在支持交接的会话中，新助手会收到之前的对话上下文。[了解会话交接](./docs/user/portable-handoffs.md)
+
+想亲手改几行代码时，可以从「打开方式…」里选择已安装的 Cursor、VS Code 或 Zed，打开当前工作区。
+
 ## 你能得到什么
 
 - **你自己的订阅。** F4Code 不转售 token，它驱动的是你本来就登录好的 agent。
@@ -64,6 +74,8 @@ agent —— Codex、Claude Code、Cursor、Grok、OpenCode、Antigravity、Kiro
 
 ## 本地模型优先
 
+![让编程助手用上本地模型，连接这台机器上的 Ollama 或 LM Studio 等服务。](./pics/features/local-models-zh.webp)
+
 - **一步接入本地模型。** 从首次运行、设置、模型选择器或命令面板开始，F4Code 会找到你机器上的服务
   端（Ollama、LM Studio、llama.cpp、vLLM、SGLang、TensorFold），把 agent 链到你选的那个，并把它的
   模型设为新 thread 的默认值。
@@ -85,9 +97,17 @@ agent —— Codex、Claude Code、Cursor、Grok、OpenCode、Antigravity、Kiro
 
 ## 三个界面，一个服务器
 
+![桌面、网页和手机连接同一台 F4Code 服务器，即可继续同一场对话。](./pics/features/cross-device-zh.webp)
+
 - **网页** —— 由 `f4` 命令在本地提供，或指向你自己运行的任意环境。
 - **桌面** —— Electron 应用，打包了 server runner，可以充当远程连接的宿主。
 - **移动** —— iOS 和 Android 的 React Native 应用，可以驱动任意 F4Code 服务器。
+
+## 从审阅改动到发起 PR
+
+![在独立的 Git 工作树里审阅改动、提交代码、推送分支并发起 PR。](./pics/features/git-workflow-zh.webp)
+
+打开差异面板，就能看到助手在这一轮改了哪些文件。要提交、推送或发起 PR，在会话详情中展开对应的仓库即可。[了解源代码管理](./docs/user/source-control.md)
 
 ## 远程工作，需要时加密
 
