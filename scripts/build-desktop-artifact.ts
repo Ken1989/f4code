@@ -499,6 +499,15 @@ export class DesktopDmgBackgroundSourceMissingError extends Schema.TaggedError<D
   }
 }
 
+class DesktopDmgBackgroundRenderError extends Schema.TaggedError<DesktopDmgBackgroundRenderError>()(
+  "DesktopDmgBackgroundRenderError",
+  { targetPath: Schema.String, cause: Schema.Defect() },
+) {
+  override get message(): string {
+    return `Failed to render DMG background ${this.targetPath}.`;
+  }
+}
+
 export class BundledClientAssetsMissingError extends Schema.TaggedError<BundledClientAssetsMissingError>()(
   "BundledClientAssetsMissingError",
   {
@@ -2525,15 +2534,15 @@ export const stageDesktopDmgBackground = Effect.fn("stageDesktopDmgBackground")(
       "dmg",
       `dmg-background-${channel}${output.suffix}.png`,
     );
-    yield* runCommand(
-      ChildProcess.make(
-        {},
-      )`sips -s format png -z ${output.height} ${output.width} ${sourcePath} --out ${targetPath}`,
-      {
-        label: `sips ${channel} DMG background${output.suffix || "@1x"}`,
-        verbose,
+    if (verbose) yield* Effect.log(`Rendering ${targetPath}`);
+    // sips ignores SVG text anchors and clips the right-aligned Nightly label.
+    yield* Effect.tryPromise({
+      try: async () => {
+        const { default: sharp } = await import("sharp");
+        return sharp(sourcePath).resize(output.width, output.height).png().toFile(targetPath);
       },
-    );
+      catch: (cause) => new DesktopDmgBackgroundRenderError({ targetPath, cause }),
+    });
   }
 });
 
